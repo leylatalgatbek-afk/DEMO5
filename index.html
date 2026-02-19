@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body
+    style="
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: yellow;
+    "
+  >
+    <div
+      class="container"
+      style="
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 450px;
+        color: black;
+        height: 600px;
+        background-color: white;
+        padding: 20px;
+        border-radius: 15px;
+        border: 3px solid black;
+      "
+    >
+      <div style="display: flex; gap: 20px">
+        <input
+          style="border-radius: 10px; border: 1px solid black"
+          type="text"
+          id="searchInput"
+          placeholder="Search for a meal..."
+        />
+        <button
+          style="width: 150px; background-color: yellow; border-radius: 5px"
+          id="searchButton"
+        >
+          Search
+        </button>
+      </div>
+
+      <img
+        id="mealImage"
+        src=""
+        alt="Meal Image"
+        style="width: 350px; height: auto"
+      />
+
+      <p id="mealInstruction">Retsept</p>
+      <button style="background-color: yellow" id="viewRecipeButton">
+        View recipe
+      </button>
+    </div>
+    <script>
+      const searchButton = document.getElementById("searchButton");
+      const searchInput = document.getElementById("searchInput");
+      const mealImage = document.getElementById("mealImage");
+      const mealInstruction = document.getElementById("mealInstruction");
+      const viewRecipeButton = document.getElementById("viewRecipeButton");
+
+      searchButton.addEventListener("click", () => {
+        const query = searchInput.value.trim();
+        if (query) {
+          fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`)
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.meals) {
+                const meal = data.meals[0];
+                
+            });
+        }
+      });
+    </script>
+  </body>
+</html>
